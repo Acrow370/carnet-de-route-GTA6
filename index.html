@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTA 6 – Carnet de route : les 5 chapitres</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#fff4ea;--surface:#ffffff;--ink:#2b1733;--muted:#6f5a72;--line:#ecd9cc;
+  --accent:#e0457b;--teal:#0f8b8d;--warn:#b4560a;--warn-bg:#ffe9d2;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a0f24;--surface:#261633;--ink:#fbeee6;--muted:#b9a2bd;--line:#3d2750;
+    --accent:#ff5c93;--teal:#3fd0cf;--warn:#ffb36b;--warn-bg:#3a2218;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a0f24;--surface:#261633;--ink:#fbeee6;--muted:#b9a2bd;--line:#3d2750;
+  --accent:#ff5c93;--teal:#3fd0cf;--warn:#ffb36b;--warn-bg:#3a2218;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font:800 clamp(28px,8vw,40px)/1.05 "Bricolage Grotesque","Arial Black",system-ui,sans-serif;margin:8px 0 4px;letter-spacing:-.02em}
+h2{font:800 clamp(22px,6vw,28px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:18px 0 2px}
+.sub{color:var(--muted);margin:0 0 12px}
+.prog{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0 12px;z-index:5}
+.prog-row{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:6px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--accent));transition:width .35s}
+.chs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chs button{flex:none;min-width:92px;text-align:left;padding:8px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font:600 14px "Figtree",system-ui,sans-serif;cursor:pointer}
+.chs button small{display:block;color:var(--muted);font-weight:400}
+.chs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chs button[aria-pressed="true"] small{color:var(--bg);opacity:.75}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1;padding:9px 0;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;font:600 14px "Figtree",system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ol{list-style:none;margin:0;padding:0}
+.m{display:flex;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.m.done .t{text-decoration:line-through;color:var(--muted)}
+.chk{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--muted);background:transparent;cursor:pointer;display:grid;place-items:center;color:transparent;font-size:16px;padding:0}
+.done .chk{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.chk:focus-visible,.tabs button:focus-visible,.chs button:focus-visible,.reset:focus-visible,.cl label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.t{font:700 18px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:2px 0}
+.n{font-size:14px;color:var(--muted);margin:0}
+.n b{color:var(--ink)}
+.nr{border-left:4px solid var(--accent);padding-left:10px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0 6px}
+.box h3{font:700 18px "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.cl input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none}
+.cl input:checked+span{color:var(--muted);text-decoration:line-through}
+.reset{margin-top:24px;background:none;border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:10px;font:600 14px "Figtree",system-ui,sans-serif;cursor:pointer}
+.src{color:var(--muted);font-size:13px;margin-top:20px}
+.empty{padding:28px 0;text-align:center;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>GTA 6 : carnet de route</h1>
+  <p class="sub">5 chapitres, 97 missions principales, plus un onglet pour les quêtes secondaires (hors total). Ta progression reste sur cet appareil.</p>
+
+  <div class="prog">
+    <div class="prog-row"><span id="count"></span><span id="pct"></span></div>
+    <div class="bar" role="progressbar" aria-label="Progression totale" aria-valuemin="0" id="pb"><i id="fill"></i></div>
+  </div>
+
+  <div class="chs" id="chs" role="group" aria-label="Chapitres"></div>
+  <h2 id="ctitle"></h2>
+  <p class="sub" id="cprog"></p>
+  <div id="pre"></div>
+
+  <div class="tabs" role="group" aria-label="Filtre">
+    <button data-f="all" aria-pressed="true">Toutes</button>
+    <button data-f="todo" aria-pressed="false">À faire</button>
+    <button data-f="done" aria-pressed="false">Faites</button>
+  </div>
+  <ol id="list"></ol>
+
+  <button class="reset" id="reset">Tout décocher</button>
+  <p class="src">Listes des chapitres d’après ActuGaming, quêtes secondaires d’après PowerPyx, conseils du chapitre 1 d’après ActuGaming et Alucare. Les chapitres 2 à 5 n’ont pas encore de notes détaillées. Les noms de missions peuvent légèrement spoiler.</p>
+</main>
+
+<script>
+(function(){
+  var CH=[
+    {t:"Un goût de paradis",m:[
+      ["Prologue","Lucia, en prison à Hamlet. Va voir la conseillère. Rien n’est manquable ici."],
+      ["Partie de pêche","Jason et Cal partent récupérer des briques de cocaïne, de Gambit Bay au lac Cottonmouth. <b>Couverture :</b> R1 / RB. Le Zombix (soins) n’arrive qu’après avoir retrouvé Donnie : évite de te faire encercler avant."],
+      ["Aux armes"],["Juste une égratignure"],["Frais de labo"],["Attention indésirable"],
+      ["Plomberie","<b>À prendre :</b> les cigares chez Mandy."],
+      ["Hé, Arnold !","Avec Brian et Cal. <b>Choix :</b> tuer ou épargner Arnold. Ça influence le profil criminel de Jason. L’épargner rapporte une grosse somme via BuckMe en fin de jeu."],
+      ["Island Dreams"],["Feng Shui"],["Enfin libre"],["BuckMe"],["Nettoyer après Donnie"],["Terre à terre"],
+      ["Ciel dégagé","Brian envoie Jason sur un nouveau job avec Donnie."],
+      ["Permission de sortie"],
+      ["Bourbier","Brian te donne rendez-vous à la marina, avant la rencontre avec les Kingfishers."],
+      ["Bye Bye Don","<b>À prendre :</b> le revolver dans le coffre de Donnie."],
+      ["Recalibrage","Dernière mission avant le point de non-retour. Sauvegarde maintenant."],
+      ["Piège à touristes","Mission de Mattia. <b>Point de non-retour :</b> le jeu enchaîne ensuite jusqu’au chapitre 2. Récupère le cash dans la maison de Jason avant de la lancer.",1],
+      ["Home Sweet Home","Jason et Lucia sont séparés après la mission précédente."],
+      ["Sortie d’hôpital","Dernière mission du chapitre 1."]
+    ],pre:[
+      "Terminer les réparations de la maison de Jason",
+      "Faire la séance de méditation avec Lucia (sinon elle revient plus tard)",
+      "Faire les quêtes de Shirley",
+      "Récupérer le cash dans la maison de Jason",
+      "Récupérer les contenus de l’édition Ultime"
+    ],preT:"À faire avant « Piège à touristes »"},
+    {t:"Le Paradis Perdu",m:"Y a quoi dans le sac ?|Traque ambulance|Nouvelle adresse|Virées entre filles|Moses|Véhicule quotidien|Et moi Dunk !|Course matinale|Pause café|Délits et délices|Thrillbilly|Self-Defense|Heurts de départ"},
+    {t:"Chapitre 3",m:"Bienvenue à Vice City|Came de choix|Rencontre avec les Heder|Origine douteuse|Mami a toujours raison|Urgence immobilière|Tyrone|Litière cachotière|Labos de Litière|Spin on this|Service de voiture|En vedette|Boobie Time|Premières impressions|La main dans le sac|Crosstown Traffic|Enquête de solvabilité|Voler la Zorrusso pour Randy|Sinfrontera National Bank|Experte en sécurité|Conduire ou mourir|En bonne compagnie|Le chaînon manquant|Un plan bien monté|Cooties|Une banlieue came|Explosifs cachés|Le coup du cartel"},
+    {t:"Chapitre 4",m:"Ocean Beach|Une autre vie|Voitures de fonction|Avocat|Fête de cristal|Poids lourd|Shooting photo|Liste de souhaits de Randy|Jour de livraison|Prise de masse|Montre en main|Afflux de liquidités|Amat’heure|Sale boulot|Bagage encombrant|Babysitting nocturne|Nouvelles pièces à conviction|Mise à sac musclée|Jeu d’enfant|Têtes d’affiche|Surveillance rapprochée|Méthode de livraison|Une équipe en béton|Restauration complète|Trafic aérien|La dernière chevauchée|Repartir de zéro"},
+    {t:"Chapitre 5",m:"Vol de coucou|En quête de liberté|VC Baby|Flair marin|Opération Savage Glory|Garde préventive|La fin du chemin"}
+  ];
+  var SIDE=[
+   ["Chap. 1","Optionnelle de l’histoire","","Pick up Groceries;Buy Flowers;Buy Lucia a Necklace;Get The Chop;Get Lucia’s Clothes;Find the Lost Drugs;Clock Out"],
+   ["Chap. 1","Shirley","N","Get Shirley’s Rum~manquable, exclusive au chap. 1;Steal the Scooter~manquable, exclusive au chap. 1"],
+   ["Chap. 1","Kenton","O","Search the Dive Sites;Check in with Kenton;Maritime Dispute~chap. 3, trophée « This Was No Boat Accident »"],
+   ["Chap. 1","Cal","N","Catch a Bigger Fish"],
+   ["Chap. 1","Kirk","T","Search for the Skunk Ape~de nuit uniquement;Search for Tree Effigies;Help Kirk Find Mr. Mangrove~de nuit uniquement"],
+   ["Chap. 2","Optionnelle de l’histoire","","Pick Up A Gun;Hit Avery Pawn;Hit Kingpin Bowling;Impounded Vehicle"],
+   ["Chap. 2","Kyle","T","Check Out McKittrick Farm;Collect Chemicals for Kyle;Buddy? (Check on Kyle)"],
+   ["Chap. 2","Alvan","T","Gellhorn’s Missing Tourists;Missing Person (Return to the Trophy Room)"],
+   ["Chap. 2","Moses","N","Steal Vehicles for Moses;Collect Moses’ Gift"],
+   ["Chap. 2","Bret Vogel","O","Veteran Hunted (Meet Bret)~Jason uniquement;Bret’s Target Decks"],
+   ["Chap. 2","Billy","O","Thrillbillies (Check Out the Mud Club);Twist Wrist, Smash, Grab;Mall Rats;The Impaler;Hometown Heroes~trophée « The Lone Rider »"],
+   ["Chap. 2","Wyman","U","Find Cars for Wyman"],
+   ["Chap. 3","Optionnelle de l’histoire","","Get Your Wheels"],
+   ["Chap. 3","Yago","T","Join a Street Race;Bumper to Bumper~Jason uniquement;Race Against Yago~urgent, manquable;Brother to Brother~Jason uniquement"],
+   ["Chap. 3","Andy","O","Climbing the Cellerichain~Lucia uniquement;Pay the Cellerica Fee~Lucia uniquement;Peach!~Lucia uniquement;Read the Label~Lucia uniquement;Puff Puff Pass~Lucia uniquement, trophée « Road to Rehabilitation »"],
+   ["Chap. 3","Yasmani","N","Yasmani’s Jewelry Jobs;Yasmani’s ATM Jobs~facultative;Yasmani’s Payday Loan Jobs;Steal the Gold Blammer~facultative;Yasmani’s Bank Jobs~facultative;That’s Where the Money Is…;Tail the Security Van"],
+   ["Chap. 3","Randy","O","Randy’s Wish List;Dale Mamba;Mansion Thrax;Delivery Day~trophée « Supply & Demand »;Collect the Tempesta"],
+   ["Chap. 3","Tyrone","O","Take Out Kitty Litter;Spin On This~trophée « Spin On This! »"],
+   ["Chap. 3","Dunk","","Dunk’s Robbery Tips"],
+   ["Chap. 3","Papa Audacity","T","The Unknown Stuntman;Trial by Tire;Quit Your Job, Sell Your House;AudaCity Stunts;Catching a Whale;The Audacity"],
+   ["Chap. 4","Optionnelle de l’histoire","","It’s A Date!;Bad Driver! (Find Felipe);Dre’Quan’s Gift"],
+   ["Chap. 4","Eddie Acosta","N","Attend Eddie Acosta’s Party"],
+   ["Chap. 4","Pilot Pete","T","The Last Mile: Passing the Torch~Jason uniquement;The Last Mile: Backseat Pilot~Jason uniquement;Pete’s Deliveries: Southpoint Airfield~Jason uniquement;Pete’s Deliveries: Avery Allen & Co.~Jason uniquement;Deliver Packages~Jason uniquement"],
+   ["Chap. 4","Shayna","N","Pick Up Shayna~Lucia uniquement, urgent, manquable"],
+   ["Tous chapitres","Dr. Merle","T","The Final Flush"],
+   ["Tous chapitres","Freddie","T","Retest Freddie’s Defenses"],
+   ["Tous chapitres","Dodos Rising","","Bring Out the Chimp;Sisters of the Sea;Twin Flames;Dodo Rise"],
+   ["Tous chapitres","Scarlet","","Scarlet Sun"]
+  ];
+  var TR={
+    'Pick up Groceries':'Aller chercher les courses','Buy Flowers':'Acheter des fleurs','Buy Lucia a Necklace':'Offrir un collier à Lucia','Get The Chop':'Aller chercher The Chop','Get Lucia’s Clothes':'Récupérer les vêtements de Lucia','Find the Lost Drugs':'Retrouver la drogue perdue','Clock Out':'Finir le service',
+    'Get Shirley’s Rum':'Le Rhum de Shirley','Steal the Scooter':'Voler le scooter',
+    'Search the Dive Sites':'Explorer les sites de plongée','Check in with Kenton':'Prendre des nouvelles de Kenton','Maritime Dispute':'Litige maritime',
+    'Catch a Bigger Fish':'Attraper un plus gros poisson',
+    'Search for the Skunk Ape':'À la recherche du Singe-qui-pue','Search for Tree Effigies':'Chercher les effigies d’arbres','Help Kirk Find Mr. Mangrove':'Aider Kirk à trouver M. Mangrove',
+    'Pick Up A Gun':'Récupérer une arme','Hit Avery Pawn':'Braquer Avery Pawn','Hit Kingpin Bowling':'Braquer Kingpin Bowling','Impounded Vehicle':'Véhicule en fourrière',
+    'Check Out McKittrick Farm':'Voir la ferme McKittrick','Collect Chemicals for Kyle':'Récupérer des produits chimiques pour Kyle','Buddy? (Check on Kyle)':'Pote ? (Prendre des nouvelles de Kyle)',
+    'Gellhorn’s Missing Tourists':'Les touristes disparus de Gellhorn','Missing Person (Return to the Trophy Room)':'Personne disparue (Retourner à la salle des trophées)',
+    'Steal Vehicles for Moses':'Voler des véhicules pour Moses','Collect Moses’ Gift':'Récupérer le cadeau de Moses',
+    'Veteran Hunted (Meet Bret)':'Vétéran traqué (Rencontrer Bret)','Bret’s Target Decks':'Les cartes cibles de Bret',
+    'Thrillbillies (Check Out the Mud Club)':'Thrillbillies (Aller au Mud Club)','Twist Wrist, Smash, Grab':'Accélérer, casser, rafler','Mall Rats':'Rats de centre commercial','The Impaler':'L’Empaleur','Hometown Heroes':'Héros du pays',
+    'Find Cars for Wyman':'Trouver des voitures pour Wyman',
+    'Get Your Wheels':'Récupérer ta voiture',
+    'Join a Street Race':'Rejoindre une course de rue','Bumper to Bumper':'Pare-chocs contre pare-chocs','Race Against Yago':'Course contre Yago','Brother to Brother':'De frère à frère',
+    'Climbing the Cellerichain':'Grimper la Cellerichaîne','Pay the Cellerica Fee':'Payer les frais Cellerica','Peach!':'Pêche !','Read the Label':'Lire l’étiquette',
+    'Yasmani’s Jewelry Jobs':'Les coups de bijouterie de Yasmani','Yasmani’s ATM Jobs':'Les coups de distributeurs de Yasmani','Yasmani’s Payday Loan Jobs':'Les coups de prêts sur salaire de Yasmani','Steal the Gold Blammer':'Voler le Blammer doré','Yasmani’s Bank Jobs':'Les coups de banque de Yasmani','That’s Where the Money Is…':'C’est là qu’est l’argent…','Tail the Security Van':'Filer le fourgon de sécurité',
+    'Randy’s Wish List':'Liste de souhaits de Randy','Delivery Day':'Jour de livraison','Collect the Tempesta':'Récupérer la Tempesta',
+    'Take Out Kitty Litter':'Éliminer Kitty Litter',
+    'Dunk’s Robbery Tips':'Les conseils de braquage de Dunk',
+    'The Unknown Stuntman':'Le cascadeur inconnu','Trial by Tire':'L’épreuve du pneu','Quit Your Job, Sell Your House':'Quitte ton boulot, vends ta maison','AudaCity Stunts':'Cascades AudaCity','Catching a Whale':'Attraper une baleine',
+    'It’s A Date!':'Rendez-vous galant !','Bad Driver! (Find Felipe)':'Mauvais conducteur ! (Retrouver Felipe)','Dre’Quan’s Gift':'Le cadeau de Dre’Quan',
+    'Attend Eddie Acosta’s Party':'Aller à la fête d’Eddie Acosta',
+    'The Last Mile: Passing the Torch':'Le dernier kilomètre : passer le flambeau','The Last Mile: Backseat Pilot':'Le dernier kilomètre : pilote de banquette arrière','Pete’s Deliveries: Southpoint Airfield':'Livraisons de Pete : aérodrome de Southpoint','Pete’s Deliveries: Avery Allen & Co.':'Livraisons de Pete : Avery Allen & Co.','Deliver Packages':'Livrer des colis',
+    'Pick Up Shayna':'Aller chercher Shayna',
+    'The Final Flush':'La dernière chasse d’eau','Retest Freddie’s Defenses':'Retester les défenses de Freddie',
+    'Bring Out the Chimp':'Sortir le chimpanzé','Sisters of the Sea':'Sœurs de la mer','Twin Flames':'Flammes jumelles'
+  };
+  var sm=[];
+  SIDE.forEach(function(g){
+    var s={T:"compte pour le trophée S&F",N:"hors trophée S&F",O:"a son propre trophée",U:"édition Ultime"}[g[2]]||"";
+    g[3].split(";").forEach(function(e){
+      var p=e.split("~");
+      sm.push([TR[p[0]]||p[0],"<b>"+g[1]+"</b> · "+g[0]+(s?" · "+s:"")+(p[1]?" · "+p[1]:"")+(TR[p[0]]?" · VO : "+p[0]:"")]);
+    });
+  });
+  CH.push({side:1,t:"Quêtes secondaires",m:sm,intro:"Liste d’après PowerPyx. Les titres sont traduits par mes soins (pas les titres officiels français), le titre anglais est rappelé en fin de ligne. Huit quêtes de personnages comptent pour le trophée Strangers & Freaks. Entre deux étapes, le personnage peut mettre du temps à te rappeler : continue l’histoire, la suite se marque toute seule."});
+  CH.forEach(function(c){ if(typeof c.m==="string") c.m=c.m.split("|").map(function(n){return [n];}); });
+  var KEY="gta6-carnet-v2", OLD="gta6-ch1-v1", cur=0, filter="all", st={c:[[],[],[],[],[]],p:[]};
+  function load(){
+    try{
+      var r=localStorage.getItem(KEY);
+      if(r){var o=JSON.parse(r);if(o&&o.c&&o.p){st=o;return;}}
+      var q=localStorage.getItem(OLD);
+      if(q){var d=JSON.parse(q);if(d&&d.m){st.c[0]=d.m;st.p=d.p||[];}}
+    }catch(e){}
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  load();
+  function cnt(i){return (st.c[i]||[]).slice(0,CH[i].m.length).filter(Boolean).length;}
+  var $=function(id){return document.getElementById(id);};
+
+  function renderChips(){
+    var h="";
+    CH.forEach(function(c,i){
+      h+='<button data-c="'+i+'" aria-pressed="'+(i===cur)+'">'+(c.side?'Annexes':'Chap. '+(i+1))+'<small>'+cnt(i)+' / '+c.m.length+'</small></button>';
+    });
+    $("chs").innerHTML=h;
+  }
+  function renderPre(){
+    var c=CH[cur], box=$("pre");
+    box.innerHTML="";
+    if(c.intro){var q=document.createElement("p");q.className="sub";q.textContent=c.intro;box.appendChild(q);}
+    if(!c.pre)return;
+    var w=document.createElement("div");w.className="box cl";
+    w.innerHTML='<h3>'+c.preT+'</h3>';
+    c.pre.forEach(function(t,i){
+      var l=document.createElement("label"),k=document.createElement("input");
+      k.type="checkbox";k.checked=!!st.p[i];
+      k.addEventListener("change",function(){st.p[i]=k.checked;save();});
+      var s=document.createElement("span");s.textContent=t;
+      l.appendChild(k);l.appendChild(s);w.appendChild(l);
+    });
+    box.appendChild(w);
+  }
+  function render(){
+    var c=CH[cur], s=st.c[cur]||(st.c[cur]=[]), h="";
+    c.m.forEach(function(x,i){
+      var d=!!s[i];
+      if(filter==="todo"&&d)return; if(filter==="done"&&!d)return;
+      h+='<li class="m'+(d?' done':'')+(x[2]?' nr':'')+'">'+
+        '<button class="chk" data-i="'+i+'" role="checkbox" aria-checked="'+d+'" aria-label="Mission '+(i+1)+' : '+x[0]+'">✓</button>'+
+        '<div><p class="t">'+(i+1)+'. '+x[0]+'</p>'+(x[1]?'<p class="n">'+x[1]+'</p>':'')+'</div></li>';
+    });
+    $("list").innerHTML=h||'<li class="empty">'+(filter==="done"?"Aucune mission cochée ici pour l’instant.":"Chapitre terminé. Passe au suivant.")+'</li>';
+    $("ctitle").textContent=c.side?c.t:"Chapitre "+(cur+1)+" : "+c.t;
+    $("cprog").textContent=cnt(cur)+" sur "+c.m.length+" missions";
+    var tot=0,all=0;CH.forEach(function(x,i){if(x.side)return;tot+=cnt(i);all+=x.m.length;});
+    var p=Math.round(tot/all*100);
+    $("count").textContent=tot+" / "+all+" missions";
+    $("pct").textContent=p+" %";
+    $("fill").style.width=p+"%";
+    $("pb").setAttribute("aria-valuenow",tot);$("pb").setAttribute("aria-valuemax",all);
+    renderChips();
+  }
+  $("list").addEventListener("click",function(e){
+    var b=e.target.closest(".chk");if(!b)return;
+    var i=+b.dataset.i;st.c[cur][i]=!st.c[cur][i];save();render();
+  });
+  $("chs").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    cur=+b.dataset.c;renderPre();render();
+  });
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      filter=b.dataset.f;
+      document.querySelectorAll(".tabs button").forEach(function(o){o.setAttribute("aria-pressed",o===b);});
+      render();
+    });
+  });
+  $("reset").addEventListener("click",function(){
+    if(!confirm("Tout décocher, tous chapitres confondus ?"))return;
+    st={c:[[],[],[],[],[]],p:[]};save();renderPre();render();
+  });
+  renderPre();render();
+})();
+</script>
+</body>
+</html>
